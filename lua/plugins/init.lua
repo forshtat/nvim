@@ -144,7 +144,10 @@ return {
     lazy = false,
     init = function()
       vim.g.VM_maps = {
-        ["Find Under"] = "<C-m>"
+        ["Find Under"] = "<C-g>",
+        ["Find Subword Under"] = "<C-g>",
+        ["Add Cursor Down"] = "<M-j>",
+        ["Add Cursor Up"] = "<M-k>",
       }
     end,
   },

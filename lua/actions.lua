@@ -10,10 +10,9 @@ local mode_names = { x = "visual", i = "insert", t = "terminal", c = "cmdline", 
 
 -- Names for useful shortcuts that have no readable description of their own
 local names = {
-  ["<C-M>"] = "Multi-cursor: select next occurrence",
-  ["<C-N>"] = { x = "Multi-cursor: select occurrences of selection" },
-  ["<C-Up>"] = "Multi-cursor: add cursor above",
-  ["<C-Down>"] = "Multi-cursor: add cursor below",
+  ["<C-G>"] = "Multi-cursor: select next occurrence",
+  ["<M-k>"] = "Multi-cursor: add cursor above",
+  ["<M-j>"] = "Multi-cursor: add cursor below",
   ["<S-Left>"] = "Multi-cursor: extend selection left",
   ["<S-Right>"] = "Multi-cursor: extend selection right",
   ["\\\\A"] = "Multi-cursor: select all occurrences",
