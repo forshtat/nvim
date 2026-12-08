@@ -190,9 +190,14 @@ return {
     },
     config = function()
       vim.o.autoread = true
-      vim.keymap.set({ "n", "x" }, "<leader>o", function() require("opencode").ask("@this: ", { submit = true }) end, { desc = "Ask opencode" })
+      vim.g.opencode_opts = {
+        server = {
+          start = function() require("snacks.terminal").open("opencode", { win = { position = "right", enter = false } }) end,
+        },
+      }
+      vim.keymap.set({ "n", "x" }, "<leader>o", function() require("opencode").ask("@this: ") end, { desc = "Ask opencode" })
       vim.keymap.set({ "n", "x" }, "<leader>x", function() require("opencode").select() end, { desc = "Select opencode action" })
-      vim.keymap.set({ "n", "t" }, "<C-.>", function() require("opencode").toggle() end, { desc = "Toggle opencode" })
+      vim.keymap.set({ "n", "t" }, "<C-.>", function() require("snacks.terminal").toggle("opencode", { win = { position = "right", enter = false } }) end, { desc = "Toggle opencode" })
     end,
   },
 }
