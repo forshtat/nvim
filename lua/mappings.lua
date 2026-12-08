@@ -4,10 +4,10 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 
-map("n", "<leader>a", "<cmd>Telescope keymaps<CR>", { desc = "Search keymaps" })
+map("n", "<leader>a", function() require("actions").open() end, { desc = "Search actions" })
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
-map("i", "jk", "<ESC>")
+map("i", "jk", "<ESC>", { desc = "Escape" })
 
 -- § acts as an extra Escape (for keyboards without a physical Esc key)
 -- remap = true so it also triggers any existing <Esc> mappings (e.g. NvChad's :noh)
@@ -15,8 +15,8 @@ map({ "n", "i", "v", "s", "o" }, "§", "<Esc>", { remap = true, desc = "Escape" 
 map("c", "§", "<C-c>", { desc = "Cancel command line" })
 map("t", "§", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
 
 vim.keymap.set("n", "<leader>i", function()
   vim.lsp.buf.code_action({

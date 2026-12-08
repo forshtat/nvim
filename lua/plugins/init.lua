@@ -55,7 +55,7 @@ return {
   },
   {
     'stevearc/overseer.nvim',
-    cmd = { "OverseerRun", "OverseerToggle", "OverseerOpen", "OverseerClose", "OverseerShell" },
+    cmd = { "OverseerRun", "OverseerToggle", "OverseerOpen", "OverseerClose", "OverseerShell", "OverseerRestartLast", "OverseerStopLast" },
     opts = {
       task_list = {
         direction = "bottom",
@@ -196,7 +196,7 @@ return {
         },
       }
       vim.keymap.set({ "n", "x" }, "<leader>o", function() require("opencode").ask("@this: ") end, { desc = "Ask opencode" })
-      vim.keymap.set({ "n", "x" }, "<leader>x", function() require("opencode").select() end, { desc = "Select opencode action" })
+      vim.keymap.set({ "n", "x" }, "<leader>O", function() require("opencode").select() end, { desc = "Select opencode action" })
       vim.keymap.set({ "n", "t" }, "<C-.>", function() require("snacks.terminal").toggle("opencode", { win = { position = "right", enter = false } }) end, { desc = "Toggle opencode" })
     end,
   },
