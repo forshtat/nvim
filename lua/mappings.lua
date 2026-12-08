@@ -39,6 +39,9 @@ map("n", "<leader>ro", "<cmd>OverseerToggle<CR>",      { desc = "Run: open panel
 map("n", "<leader>rq", "<cmd>OverseerClose<CR>",       { desc = "Run: close panel" })
 map("n", "<leader>rx", "<cmd>OverseerShell<CR>",       { desc = "Run: shell command" })
 
+-- Undo history with diffs
+map("n", "<leader>u", function() Snacks.picker.undo() end, { desc = "Undo history" })
+
 -- Git blame column (IntelliJ "Annotate with Git Blame")
 map("n", "<leader>gb", "<cmd>BlameColumnToggle<CR>", { desc = "Git: toggle blame column" })
 
